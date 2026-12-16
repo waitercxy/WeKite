@@ -1,5 +1,6 @@
 package com.github.wekite.features.api.ui
 
+import android.os.Looper
 import android.graphics.drawable.Drawable
 import android.util.SparseArray
 import android.widget.BaseAdapter
@@ -164,10 +165,6 @@ object WeHomeScreenPopupMenuApi : ApiFeature(), IResolveDex {
                         val itemWrapper =
                             classMenuItemWrapper.clazz.createInstance(itemData)
                         items.put(items.size, itemWrapper)
-
-                        runOnUiThread {
-                            baseAdapter.notifyDataSetChanged()
-                        }
                     }
                 } catch (ex: Exception) {
                     WeLogger.e(
@@ -178,8 +175,11 @@ object WeHomeScreenPopupMenuApi : ApiFeature(), IResolveDex {
                 }
             }
 
-            runOnUiThread {
+            // 已在主线程时立即刷新, 避免菜单项晚一帧闪出来
+            if (Looper.myLooper() == Looper.getMainLooper()) {
                 baseAdapter.notifyDataSetChanged()
+            } else {
+                runOnUiThread { baseAdapter.notifyDataSetChanged() }
             }
         }
 

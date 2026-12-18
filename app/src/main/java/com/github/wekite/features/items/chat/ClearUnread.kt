@@ -35,7 +35,6 @@ object ClearUnread : SwitchFeature(), WeHomeScreenPopupMenuApi.IMenuItemsProvide
     private fun clearAll() {
         try {
             WeConversationApi.markAllAsRead()
-            showToast("已清除未读")
         } catch (ex: Exception) {
             WeLogger.e(TAG, "failed to mark all as read", ex)
             showToast("清除未读失败, 请查看日志")

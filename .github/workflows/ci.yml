@@ -25,7 +25,9 @@ jobs:
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@master
         with:
-          toolchain: nightly
+          # 锁定到更早的 nightly 日期: 近期的 nightly 收紧了生命周期检查,
+          # 导致 jni 0.22.4 这个依赖编译失败 (上游尚未修复), 与本模块代码无关
+          toolchain: nightly-2026-12-10
           targets: aarch64-linux-android, armv7-linux-androideabi
 
       - name: Install Android NDK
@@ -115,8 +117,10 @@ jobs:
           java-version: 21
 
       - name: Set up Rust
-        uses: dtolnay/rust-toolchain@nightly
+        uses: dtolnay/rust-toolchain@master
         with:
+          # 与上面 build job 保持同一个 nightly 日期
+          toolchain: nightly-2026-12-10
           targets: aarch64-linux-android,armv7-linux-androideabi
 
       - name: Install Android NDK
